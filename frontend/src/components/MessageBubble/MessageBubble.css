@@ -1,0 +1,311 @@
+.bubble {
+    display: flex;
+    gap: 14px;
+    padding: 6px 0;
+    animation: fadeSlideUp 0.3s ease;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bubble--user {
+    flex-direction: row-reverse;
+}
+
+.bubble--user .bubble__body {
+    align-items: flex-end;
+}
+
+.bubble__avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--surface-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+    border: 1px solid var(--border);
+}
+
+.bubble--assistant .bubble__avatar {
+    background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.bubble__body {
+    display: flex;
+    flex-direction: column;
+    max-width: min(680px, 82%);
+    gap: 4px;
+}
+
+.bubble__text {
+    background: var(--user-bubble-bg);
+    color: var(--text-primary);
+    padding: 12px 16px;
+    border-radius: 18px 18px 4px 18px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+    word-break: break-word;
+}
+
+.bubble__markdown {
+    background: var(--surface-2);
+    color: var(--text-primary);
+    padding: 14px 18px;
+    border-radius: 4px 18px 18px 18px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    word-break: break-word;
+    border: 1px solid var(--border);
+}
+
+/* Markdown content styles */
+.bubble__markdown h1,
+.bubble__markdown h2,
+.bubble__markdown h3 {
+    margin-top: 1em;
+    margin-bottom: 0.4em;
+    color: var(--text-primary);
+}
+
+.bubble__markdown p {
+    margin: 0.5em 0;
+}
+
+.bubble__markdown code {
+    background: var(--code-bg);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88em;
+    color: var(--accent-light);
+}
+
+.bubble__markdown pre {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 0.8em 0;
+    border: 1px solid var(--border);
+}
+
+.bubble__markdown pre code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+.bubble__markdown ul,
+.bubble__markdown ol {
+    padding-left: 1.5em;
+}
+
+.bubble__markdown li {
+    margin: 0.25em 0;
+}
+
+.bubble__markdown blockquote {
+    border-left: 3px solid var(--accent);
+    margin: 0.5em 0;
+    padding: 0.5em 1em;
+    color: var(--text-muted);
+}
+
+.bubble__markdown table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.8em 0;
+}
+
+.bubble__markdown th,
+.bubble__markdown td {
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+}
+
+.bubble__markdown th {
+    background: var(--surface-3);
+}
+
+.bubble__markdown a {
+    color: var(--accent);
+}
+
+.bubble__cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.bubble__attached-img,
+.bubble__generated-img {
+    max-width: 320px;
+    max-height: 320px;
+    border-radius: 12px;
+    object-fit: contain;
+    border: 1px solid var(--border);
+}
+
+.bubble__audio {
+    width: 100%;
+    max-width: 320px;
+    margin-top: 6px;
+    border-radius: 8px;
+}
+
+.bubble__actions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.15s;
+    margin-top: 2px;
+}
+
+.bubble:hover .bubble__actions {
+    opacity: 1;
+}
+
+.bubble__actions--hidden {
+    pointer-events: none;
+    opacity: 0 !important;
+}
+
+.bubble__action-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 4px 8px;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.bubble__action-btn:hover {
+    color: var(--text-primary);
+    background: var(--surface-3);
+    transform: scale(1.05);
+}
+
+.bubble__action-btn--danger:hover {
+    color: #ff6b6b;
+}
+
+.bubble__action-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.bubble__edit-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.bubble__edit-textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    padding: 10px 14px;
+    resize: vertical;
+    outline: none;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+.bubble__edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.bubble__edit-btn {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+    background: var(--surface-3);
+    color: var(--text-primary);
+}
+
+.bubble__edit-btn--save {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.bubble__edit-btn--save:hover {
+    background: var(--accent-hover);
+}
+
+.bubble__image-container {
+    margin-top: 8px;
+    position: relative;
+    width: fit-content;
+}
+
+.bubble__image-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface-3);
+    border-radius: 12px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+}
+
+.bubble__spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(124, 58, 237, 0.2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}

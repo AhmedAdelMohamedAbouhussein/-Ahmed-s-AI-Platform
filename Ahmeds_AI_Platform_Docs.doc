@@ -1,0 +1,82 @@
+
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Ahmed's AI Platform Documentation</title>
+    <style>
+        body { font-family: 'Calibri', sans-serif; line-height: 1.6; color: #333; }
+        h1 { color: #2E74B5; font-size: 24pt; border-bottom: 1px solid #2E74B5; padding-bottom: 5px; }
+        h2 { color: #2E74B5; font-size: 18pt; margin-top: 20px; }
+        h3 { color: #1F4E79; font-size: 14pt; margin-top: 15px; }
+        p { margin-bottom: 10px; }
+        img { max-width: 100%; border: 1px solid #ccc; margin: 10px 0; }
+        strong { color: #000; }
+        code { background-color: #f4f4f4; padding: 2px 4px; border-radius: 3px; font-family: 'Courier New', monospace; }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Ahmed&#39;s AI Platform</h1>
+<p>This repository contains the completion of the &quot;Vibe Coding &amp; Working with Gen AI APIs (Day 2)&quot; lab assignment. It is a fully featured clone of ChatGPT built using the MERN stack (MongoDB, Express, React, Node.js). </p>
+<p><img src="./docs/images/dashboard-placeholder.png" alt="Dashboard Preview">
+<em>(Placeholder: Dashboard image)</em></p>
+<hr>
+<h2>📋 Core Lab Assignments</h2>
+<h3>1. Create a developer account and generate an API key</h3>
+<p><strong>What I did:</strong> I created accounts and generated free-tier API keys for OpenAI, Google Gemini, and Groq.<br><strong>How I did it:</strong> I stored these API keys securely in a <code>.env</code> file in the backend. I utilized <code>dotenv</code> to load these variables securely into the Node.js Express server so they are never exposed to the frontend.</p>
+<h3>2. Use Chat Completion APIs to add the chat feature</h3>
+<p><strong>What I did:</strong> Implemented the core chat engine using OpenAI&#39;s <code>gpt-4o</code> and <code>gpt-4o-mini</code> models, alongside Google&#39;s and Groq&#39;s APIs.<br><strong>How I did it:</strong> Created a dedicated <code>chatController.js</code> and modular services (<code>openaiService.js</code>, <code>geminiService.js</code>, <code>groqService.js</code>) on the backend. When a user sends a message, the backend formats the conversation history and sends a REST POST request to the respective provider&#39;s completion endpoint.</p>
+<h3>3. Handle full chat including replies and display full history</h3>
+<p><strong>What I did:</strong> Ensured the AI remembers the context of the conversation, allowing for multi-turn chats.<br><strong>How I did it:</strong> Maintained a <code>messages</code> array for each conversation in the MongoDB database. Every time a new message is sent, the entire message history array is retrieved from the DB and sent as the payload to the API, ensuring the model understands the full context.</p>
+<h3>4. It’s allowed to use Github Copilot</h3>
+<p><strong>What I did:</strong> Used AI assistance responsibly to speed up boilerplate code creation.<br><strong>How I did it:</strong> Leveraged Copilot for CSS styling, basic React component scaffolding, and repetitive Mongoose schema definitions, while personally architecting the core API calling logic and streaming implementations.</p>
+<h3>5. Save the chat history in a database</h3>
+<p><strong>What I did:</strong> Used MongoDB to persistently save all user conversations.<br><strong>How I did it:</strong> Created Mongoose schemas (<code>Conversation</code> and <code>Message</code>). Every user prompt and assistant response is appended to the <code>messages</code> array of a specific <code>Conversation</code> document.</p>
+<h3>6. Display old history, so users can select a history item and view it</h3>
+<p><strong>What I did:</strong> Built a collapsible sidebar to display past chats, grouped by date.<br><strong>How I did it:</strong> The frontend makes a GET request to <code>/api/history</code> on load. The sidebar maps through the conversations. Clicking on an item updates the <code>activeId</code> state, which fetches the full message array for that specific conversation and renders it in the main chat window.</p>
+<p><img src="./docs/images/sidebar-history-placeholder.png" alt="History Sidebar">
+<em>(Placeholder: Sidebar image)</em></p>
+<hr>
+<h2>🌟 Bonus Tasks (Completed)</h2>
+<h3>1a. Add streaming for the model responses</h3>
+<p><strong>What I did:</strong> Implemented real-time typewriter-style text generation.<br><strong>How I did it:</strong> Used Server-Sent Events (SSE). The backend services call the APIs with <code>stream: true</code> and pipe the response chunks to the client using <code>res.write()</code>. The frontend uses the native Fetch API to read the stream chunks dynamically and updates the state to render text letter-by-letter.</p>
+<h3>1b. Add other features in the chat:</h3>
+<h4>i. Re-generate</h4>
+<p><strong>What I did:</strong> Allowed users to get a new response for their last prompt.<br><strong>How I did it:</strong> Added a <code>Regenerate</code> button. Clicking it calls a specific backend endpoint that pops the last assistant message from the DB array and re-sends the remaining history to the AI model.</p>
+<h4>ii. User can edit his last prompt</h4>
+<p><strong>What I did:</strong> Allowed users to fix typos or change their minds.<br><strong>How I did it:</strong> Clicking <code>Edit</code> replaces the user&#39;s text bubble with an input field. Submitting calls an endpoint that deletes both the old user prompt and the assistant&#39;s reply, replacing it with the new prompt and triggering a fresh API call.</p>
+<h4>iii. User can delete his last prompt</h4>
+<p><strong>What I did:</strong> Allowed users to remove the last message pair.<br><strong>How I did it:</strong> A <code>Delete</code> button hits an endpoint that simply uses <code>.pop()</code> twice on the conversation array in the database to remove the last user/assistant interaction.</p>
+<p><img src="./docs/images/chat-actions-placeholder.png" alt="Chat Actions">
+<em>(Placeholder: Chat actions image)</em></p>
+<h3>2. Use Ollama to install a small open-source model and test it</h3>
+<p><strong>What I did:</strong> Integrated offline, privacy-first local models.<br><strong>How I did it:</strong> Installed Ollama locally and downloaded the <code>llama3</code> model. Added an <code>ollamaService.js</code> file in the backend that makes HTTP requests directly to the local Ollama instance on <code>http://127.0.0.1:11434</code>.</p>
+<hr>
+<h2>🌟🌟 Advanced Bonus Tasks (Completed)</h2>
+<h3>1. Add Drop-down for the user to select the model</h3>
+<p><strong>What I did:</strong> Created a robust model selector allowing users to switch models mid-conversation.<br><strong>How I did it:</strong> Built a custom React dropdown component. The selected model&#39;s ID is passed in the body of the chat request. The backend uses a factory pattern to route the request to the correct API provider (OpenAI, Gemini, Groq, or Ollama) based on the model prefix.</p>
+<h3>2a. Vision (Can attach images)</h3>
+<p><strong>What I did:</strong> Enabled users to ask questions about images.<br><strong>How I did it:</strong> The frontend converts attached images to Base64 strings. If a vision-compatible model is selected (like GPT-4o), the backend formats the request array to include the image URL data structure required by the provider.</p>
+<h3>2b. File input (Attaching files)</h3>
+<p><strong>What I did:</strong> Allowed users to upload text-based files (like <code>.txt</code>, <code>.py</code>, <code>.js</code>).<br><strong>How I did it:</strong> The frontend reads the file content using the browser&#39;s <code>FileReader</code> API and automatically wraps the extracted text in markdown code blocks, appending it to the user&#39;s prompt before sending it to the backend.</p>
+<h3>2c. Generating images</h3>
+<p><strong>What I did:</strong> Added a dedicated mode to create AI images.<br><strong>How I did it:</strong> Built an &quot;Image Gen&quot; tab. Users can generate images using OpenAI&#39;s DALL-E 3 (paid) or Pollinations.ai (free). The backend acts as a proxy to fetch the images and bypass CORS limitations, returning the image binary to the frontend.</p>
+<h3>2d. TTS and STT models</h3>
+<p><strong>What I did:</strong> Added voice chat capabilities.<br><strong>How I did it:</strong> </p>
+<ul>
+<li><strong>STT (Speech-to-Text):</strong> The frontend records user audio using the <code>MediaRecorder</code> API, creates a Blob, and sends it to the backend. The backend forwards this to OpenAI&#39;s Whisper API for transcription.</li>
+<li><strong>TTS (Text-to-Speech):</strong> When the user clicks &quot;Listen&quot;, the backend sends the AI&#39;s text to OpenAI&#39;s <code>tts-1</code> API (<code>nova</code> voice), returning an audio buffer. The frontend plays it using an HTML5 <code>&lt;audio&gt;</code> element.</li>
+</ul>
+<p><img src="./docs/images/advanced-features-placeholder.png" alt="Advanced Capabilities">
+<em>(Placeholder: Advanced features image)</em></p>
+<hr>
+<h2>Setup &amp; Scripts</h2>
+<ol>
+<li>Ensure MongoDB is running locally or via Atlas.</li>
+<li>Duplicate <code>backend/.env.example</code> to <code>backend/.env</code> and add your API keys.</li>
+<li>Start backend: <code>cd backend &amp;&amp; npm install &amp;&amp; npm run dev</code></li>
+<li>Start frontend: <code>cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code></li>
+</ol>
+
+</body>
+</html>
